@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.projetoCRUD.projeto_crud.entities.Personagem;
 import com.projetoCRUD.projeto_crud.services.PersonagemService;
 
+import io.swagger.v3.oas.annotations.Operation;
+
 @RestController
 @RequestMapping("/personagem")
 public class PersonagemController {
@@ -23,11 +25,17 @@ public class PersonagemController {
 		this.personagemService = personagemService;
 	}
 	
+	@Operation(
+			summary="Busca de personagens",
+			description="Retorna uma lista de personagens")
 	@GetMapping
 	public List<Personagem> findAll(){
 		return personagemService.getAll();
 	}
 	
+	@Operation(
+			summary="Busca de personagens por ID",
+			description="Retorna uma lista de personagens buscados por ID")
 	@GetMapping(value = "/{id}")
 	public Personagem procurarPorId(@PathVariable Long id) {
 		Personagem response = personagemService.findThroughId(id);
@@ -36,18 +44,27 @@ public class PersonagemController {
 	
 	
 	
+	@Operation(
+			summary="Cria de personagens",
+			description="Cria um personagens com as informações passadas")
 	@PostMapping
 	public String criarPersonagem(@RequestBody Personagem jogador) {
 		 personagemService.savePersonagem(jogador);
 		return "Personagem criado com sucesso!";
 	}
 	
+	@Operation(
+			summary="Lista de personagens",
+			description="Edita um personagens existente")
 	@PutMapping(value = "/{id}")
 	public String editarPersonagem(@PathVariable Long id, @RequestBody Personagem personagem) {
 		personagemService.editarPersonagem(id, personagem);
 		return "Personagem editado com sucesso!";
 	}
 	
+	@Operation(
+			summary="Deleção de personagens",
+			description="Deleta personagens por ID")
 	@DeleteMapping(value = "/{id}")
 	public String excluirJogador(@PathVariable Long id) {
 		personagemService.excluirJogador(id);

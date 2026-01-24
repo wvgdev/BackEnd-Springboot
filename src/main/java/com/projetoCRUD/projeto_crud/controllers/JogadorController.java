@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.projetoCRUD.projeto_crud.entities.Jogador;
 import com.projetoCRUD.projeto_crud.services.JogadorService;
 
+import io.swagger.v3.oas.annotations.Operation;
+
 @RestController
 @RequestMapping("/jogador")
 public class JogadorController {
@@ -23,11 +25,17 @@ public class JogadorController {
 		this.jogadorService = jogadorService;
 	}
 	
+	@Operation(
+			summary="Lista de jogadores",
+			description="Retorna uma lista de jogadores")
 	@GetMapping
 	public List<Jogador> findAll(){
 		return jogadorService.getAll();
 	}
 	
+	@Operation(
+			summary="Busca de jogadores por ID",
+			description="Retorna uma lista de jogadores por ID buscado")
 	@GetMapping(value = "/{id}")
 	public Jogador procurarPorId(@PathVariable Long id) {
 		Jogador response = jogadorService.findThroughId(id);
@@ -35,7 +43,9 @@ public class JogadorController {
 	}
 	
 	
-	
+	@Operation(
+			summary="Criação de jogadores",
+			description="Cria jogadores")
 	@PostMapping
 	public String criarJogador(@RequestBody Jogador jogador) {
 		 jogadorService.saveJogador(jogador);
@@ -43,6 +53,9 @@ public class JogadorController {
 		
 	}
 	
+	@Operation(
+			summary="Edição de jogadores",
+			description="Edita jogadores")
 	@PutMapping(value = "/{id}")
 	public String editarJogador(@PathVariable Long id, @RequestBody Jogador jogador) {
 		jogadorService.editarJogador(id, jogador);
@@ -50,6 +63,9 @@ public class JogadorController {
 		//return service.editarAluno(id, aluno);
 	}
 	
+	@Operation(
+			summary="Deleção de jogadores",
+			description="Deleta de jogadores por ID")
 	@DeleteMapping(value = "/{id}")
 	public String excluirJogador(@PathVariable Long id) {
 		jogadorService.excluirJogador(id);
